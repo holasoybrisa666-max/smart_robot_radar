@@ -1,0 +1,15 @@
+flask
+sqlalchemy
+psycopg2-binary
+python-dotenv
+requests
+praw
+openai>=1.0.0
+langchain
+langchain-core
+langchain-community
+pandas
+matplotlib
+plotly
+schedule
+yagmail

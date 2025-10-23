@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Smart Robot Radar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; margin-bottom: 24px;}
+    .card { padding: 16px; border: 1px solid #e6e6e6; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; }
+    th { background: #fafafa; position: sticky; top:0; }
+    .muted { color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Smart Robot Radar</h1>
+  <div class="cards">
+    <div class="card"><div class="muted">Total Posts</div><div style="font-size:28px;">{{ counts.posts }}</div></div>
+    <div class="card"><div class="muted">Analyzed</div><div style="font-size:28px;">{{ counts.analyses }}</div></div>
+  </div>
+
+  <h2>Latest Posts</h2>
+  <div style="overflow:auto; max-height:60vh; border:1px solid #eee; border-radius:12px;">
+  <table>
+    <thead><tr>
+      <th>Platform</th><th>Author</th><th>Title</th><th>Created</th><th>Link</th>
+    </tr></thead>
+    <tbody>
+      {% for p in posts %}
+      <tr>
+        <td>{{ p.platform }}</td>
+        <td>{{ p.author }}</td>
+        <td>{{ p.title[:120] }}</td>
+        <td>{{ p.created_utc or p.created_at }}</td>
+        <td><a href="{{ p.url }}" target="_blank">open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">Demo only — public data via Reddit API; no private data stored.</p>
+</body>
+</html>
